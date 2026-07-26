@@ -1,0 +1,3 @@
+# One line installs everything the labs need: the SDK, the local web UI,
+# the knowledge-base search stack, and the eval framework.
+fastaiagent[ui]>=1.45.0

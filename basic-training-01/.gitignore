@@ -1,0 +1,13 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+
+# FastAIAgent local artifacts (traces, checkpoints, auth) — regenerated per run
+.fastaiagent/
+*.db
+
+# OS
+.DS_Store
