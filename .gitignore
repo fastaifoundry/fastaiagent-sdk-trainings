@@ -9,5 +9,8 @@ venv/
 .fastaiagent/
 *.db
 
+# Local tooling
+.claude/
+
 # OS
 .DS_Store
