@@ -1,0 +1,6 @@
+{"input": "How many days do I have to request a refund?", "expected": "30 days"}
+{"input": "How long does domestic standard shipping take?", "expected": "business days"}
+{"input": "I hit ERR-4012 at checkout. What should I do?", "expected": "30 seconds"}
+{"input": "Are digital products refundable?", "expected": "non-refundable"}
+{"input": "How much does NimbusPrime membership cost?", "expected": "99"}
+{"input": "My card was declined with ERR-4033. What should I do?", "expected": "bank"}
