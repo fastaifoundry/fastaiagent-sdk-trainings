@@ -8,6 +8,7 @@ venv/
 # FastAIAgent local artifacts (traces, checkpoints, auth) — regenerated per run
 .fastaiagent/
 *.db
+trainings/
 
 # Local tooling
 .claude/
