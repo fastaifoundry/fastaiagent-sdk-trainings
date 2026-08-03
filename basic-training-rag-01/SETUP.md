@@ -23,6 +23,7 @@ pip install -r requirements.txt   # installs fastaiagent[ui]
 ## 4. Set your API key
 ```bash
 export OPENAI_API_KEY=sk-...       # Windows PowerShell: $env:OPENAI_API_KEY="sk-..."
+export FASTAIAGENT_UI_ENABLED=1
 ```
 > Put it in your shell profile (`~/.zshrc` / `~/.bashrc`) so it survives new terminals.
 
