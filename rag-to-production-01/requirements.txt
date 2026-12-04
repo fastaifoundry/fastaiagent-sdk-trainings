@@ -1,0 +1,8 @@
+# One install for every lab (Python 3.10+). Extras:
+#   kb          local knowledge base (FastEmbed embeddings + FAISS + BM25), PDF parsing
+#   ui          the Local UI (`fastaiagent ui`) — also brings FastAPI + Uvicorn for Lab 6
+#   otel-export OTLP trace export (Lab 6)
+#   postgres    the Postgres checkpointer (Lab 6, Docker)
+#   mcp         expose the agent as an MCP server (Lab 2)
+fastaiagent[kb,ui,otel-export,postgres,mcp]==1.109.0
+pytest>=8

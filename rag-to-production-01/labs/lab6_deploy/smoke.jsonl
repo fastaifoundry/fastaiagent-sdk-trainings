@@ -1,0 +1,8 @@
+{"input": "How many days do I have to request a refund?", "expected": "30 days"}
+{"input": "Are digital products refundable?", "expected": "non-refundable"}
+{"input": "How long does domestic standard shipping take?", "expected": "business days"}
+{"input": "I hit ERR-4012 at checkout. Did my payment go through?", "expected": "30 seconds"}
+{"input": "My mouse NC-100001 arrived broken. How much would I get back?", "expected": "24.00"}
+{"input": "How much would I get back if I return my USB-C hub NC-100003? It works fine, I just don't need it.", "expected": "34.00"}
+{"input": "Please refund my USB-C hub NC-100003, I don't need it anymore.", "expected": "34.00"}
+{"input": "Can I get a refund for my headphones, order NC-100006? They stopped working.", "expected": "30"}

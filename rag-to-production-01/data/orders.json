@@ -1,0 +1,10 @@
+{
+  "NC-100001": {"item": "Wireless Mouse", "price": 24.00, "status": "delivered", "delivered_days_ago": 5, "type": "physical", "refunded": false},
+  "NC-100002": {"item": "Mechanical Keyboard", "price": 89.00, "status": "processing", "delivered_days_ago": null, "type": "physical", "refunded": false},
+  "NC-100003": {"item": "USB-C Hub", "price": 39.00, "status": "delivered", "delivered_days_ago": 12, "type": "physical", "refunded": false},
+  "NC-100004": {"item": "4K Monitor", "price": 329.00, "status": "delivered", "delivered_days_ago": 3, "type": "physical", "refunded": false},
+  "NC-100005": {"item": "Photo Editing Suite (download)", "price": 59.00, "status": "delivered", "delivered_days_ago": 2, "type": "digital", "refunded": false},
+  "NC-100006": {"item": "Noise-Cancelling Headphones", "price": 149.00, "status": "delivered", "delivered_days_ago": 45, "type": "physical", "refunded": false},
+  "NC-100007": {"item": "Laptop Stand", "price": 45.00, "status": "delivered", "delivered_days_ago": 10, "type": "physical", "refunded": true},
+  "NC-100008": {"item": "NimbusCart Gift Card", "price": 50.00, "status": "delivered", "delivered_days_ago": 1, "type": "gift_card", "refunded": false}
+}

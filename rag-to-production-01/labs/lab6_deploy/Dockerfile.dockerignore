@@ -1,0 +1,7 @@
+# BuildKit reads this file for labs/lab6_deploy/Dockerfile (the context is the repo root).
+# Send only what the image needs: never .venv, .fastaiagent, .env or your keys.
+*
+!data/
+!labs/lab6_deploy/requirements-deploy.txt
+!labs/lab6_deploy/*.py
+labs/lab6_deploy/test_*.py

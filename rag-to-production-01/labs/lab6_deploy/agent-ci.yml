@@ -1,0 +1,103 @@
+# Lab 6 — Agent CI for the Refund Desk.
+# Copy to .github/workflows/agent-ci.yml. Paths assume this training folder is the repo root.
+# Repo secrets: OPENAI_API_KEY (required), ANTHROPIC_API_KEY (optional: the fallback model).
+#
+# Every PR must pass three gates before it can merge:
+#   1. smoke   `fastaiagent eval run`: deterministic, no judge, ~30 s
+#   2. quality pytest + the SDK's eval plugin: the exact Lab 3 gate (judges, faithfulness,
+#              no_unearned_claims), plus "no regression vs main"
+#   3. image   the container builds and reports ready
+# Exit codes of `fastaiagent eval run`: 0 passed · 1 quality gate failed · 2 usage error ·
+# 3 INVALID (too many unscored cases, or the agent/dataset couldn't load: an infra problem,
+# never "the agent got worse").
+
+name: agent-ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+env:
+  OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+  ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+  FASTAIAGENT_LOCAL_DB: ${{ github.workspace }}/.eval/local.db # eval runs + the baseline live here
+  FASTEMBED_CACHE_PATH: ${{ github.workspace }}/.fastembed # the embedding model, cached between runs
+
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Cache the embedding model
+        uses: actions/cache@v4
+        with:
+          path: .fastembed
+          key: fastembed-BAAI-bge-small-en-v1.5
+
+      - name: Restore the eval DB (holds the last accepted run on main = the baseline)
+        uses: actions/cache/restore@v4
+        with:
+          path: .eval
+          key: eval-db-${{ github.run_id }}
+          restore-keys: eval-db-
+
+      - name: 1 · Smoke gate (fastaiagent eval run)
+        run: >
+          fastaiagent eval run
+          --agent labs/lab6_deploy/agent.py:eval_target
+          --dataset labs/lab6_deploy/smoke.jsonl
+          --scorers contains
+          --fail-under contains=1.0
+          --max-error-rate 0
+          --run-name smoke
+
+      - name: 2 · Quality gate (the Lab 3 gate, from labs/lab6_deploy/pytest.ini)
+        run: |
+          RUN_NAME=$([ "$GITHUB_REF" = "refs/heads/main" ] && echo main || echo "pr-$GITHUB_RUN_ID")
+          BASELINE=""
+          # Compare with main once main has published a baseline (the first push to main does).
+          if [ -f .eval/local.db ]; then BASELINE="--eval-baseline main"; fi
+          pytest labs/lab6_deploy --eval-run-name "$RUN_NAME" $BASELINE
+
+      - name: Save the eval DB (main only, and only when green, so it becomes the next baseline)
+        if: github.ref == 'refs/heads/main' && success()
+        uses: actions/cache/save@v4
+        with:
+          path: .eval
+          key: eval-db-${{ github.run_id }}
+
+  image:
+    needs: eval
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build (the KB index and embedding model are baked in)
+        run: docker build -f labs/lab6_deploy/Dockerfile -t refund-desk:${{ github.sha }} .
+
+      - name: 3 · Start it and wait for /readyz
+        run: |
+          docker run -d --name desk -p 8000:8000 -e OPENAI_API_KEY refund-desk:${{ github.sha }}
+          for i in $(seq 1 60); do
+            if curl -fs localhost:8000/readyz; then exit 0; fi
+            sleep 1
+          done
+          docker logs desk
+          exit 1
+
+      - name: One real request through the container
+        run: >
+          curl -fs -X POST localhost:8000/chat
+          -H 'Content-Type: application/json'
+          -d '{"message": "How many days do I have to request a refund?"}'
