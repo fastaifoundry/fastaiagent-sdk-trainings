@@ -1,0 +1,7 @@
+# What the production image needs: no Local UI, no MCP, no pytest.
+#   kb           local knowledge base (FastEmbed + FAISS + BM25)
+#   otel-export  OTLP span export (Jaeger, Datadog, Honeycomb, …)
+#   postgres     PostgresCheckpointer and Memory facts in Postgres
+fastaiagent[kb,otel-export,postgres]==1.109.0
+fastapi>=0.115,<1
+uvicorn[standard]>=0.32,<1

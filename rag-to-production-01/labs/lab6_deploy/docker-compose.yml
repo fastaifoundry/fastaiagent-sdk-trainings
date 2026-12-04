@@ -1,0 +1,42 @@
+# Lab 6 — the Refund Desk with a shared state store and real tracing.
+#   cd labs/lab6_deploy && docker compose up --build -d
+#   app     http://localhost:8080  (/readyz, /chat, /approvals)
+#   jaeger  http://localhost:16686 (traces)
+# OPENAI_API_KEY (and optionally ANTHROPIC_API_KEY) come from your shell; nothing is baked in.
+name: nimbus
+
+services:
+  app:
+    build:
+      context: ../..
+      dockerfile: labs/lab6_deploy/Dockerfile
+    ports: ["8080:8000"]
+    environment:
+      OPENAI_API_KEY: ${OPENAI_API_KEY:?set OPENAI_API_KEY in your shell}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      DATABASE_URL: postgresql://nimbus:nimbus@postgres:5432/nimbus
+      OTEL_EXPORTER_OTLP_TRACES_ENDPOINT: http://jaeger:4318/v1/traces
+      OTEL_SERVICE_NAME: refund-desk    # read by OpenTelemetry itself: the service name in Jaeger
+      FASTAIAGENT_TRACE_PAYLOADS: "0"   # spans leave with timings and attributes, not prompts/answers
+    volumes: [appdata:/data]
+    depends_on:
+      postgres: {condition: service_healthy}
+      jaeger: {condition: service_started}
+
+  postgres:
+    image: postgres:16-alpine
+    environment: {POSTGRES_USER: nimbus, POSTGRES_PASSWORD: nimbus, POSTGRES_DB: nimbus}
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nimbus -d nimbus"]
+      interval: 3s
+      retries: 20
+    volumes: [pgdata:/var/lib/postgresql/data]
+
+  jaeger:
+    image: jaegertracing/all-in-one:1.62.0
+    environment: {COLLECTOR_OTLP_ENABLED: "true"}
+    ports: ["16686:16686"]
+
+volumes:
+  appdata:
+  pgdata:

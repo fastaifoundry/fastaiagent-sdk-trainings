@@ -1,0 +1,21 @@
+# Local state the labs create — regenerated on every machine
+.venv/
+.fastaiagent/
+.nimbus/
+*.db
+*.db-wal
+*.db-shm
+__pycache__/
+.env
+node_modules/
+
+# PowerPoint lock files
+~$*
+
+# Trainer deck and its build tooling: kept out of the student repo
+slides/
+
+# Facilitator-only documents: kept out of the student repo
+/PLAN.md
+/RUN_OF_SHOW.md
+/SDK_ISSUES.md
