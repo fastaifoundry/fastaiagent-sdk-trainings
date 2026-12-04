@@ -64,7 +64,10 @@ if Path.cwd().resolve() != ROOT:
 
 # ── Model ──────────────────────────────────────────────────────────────────────
 def make_llm(model: str | None = None) -> LLMClient:
-    """The class model. Override with NIMBUS_MODEL / NIMBUS_REASONING."""
+    """The class model. Override with NIMBUS_MODEL / NIMBUS_REASONING.
+
+    No api_key= here: LLMClient reads OPENAI_API_KEY from the environment (SETUP.md, step 4).
+    """
     kwargs = {"reasoning": REASONING} if REASONING else {}
     return LLMClient(provider="openai", model=model or MODEL, **kwargs)
 

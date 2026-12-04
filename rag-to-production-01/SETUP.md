@@ -28,6 +28,11 @@ pip install -r requirements.txt    # fastaiagent[kb,ui,otel-export,postgres,mcp]
 export OPENAI_API_KEY=sk-...       # Windows PowerShell: $env:OPENAI_API_KEY="sk-..."
 ```
 Put it in your shell profile (`~/.zshrc` or `~/.bashrc`) so new terminals have it.
+
+**The key never goes in code.** `LLMClient(provider="openai", ...)` reads `OPENAI_API_KEY` from
+the environment, and each provider reads its own variable. Without it, the first run fails with
+`LLMProviderError: No API key for provider 'openai'`.
+
 Optional, for Lab 2a only: `ANTHROPIC_API_KEY` and/or `GEMINI_API_KEY`.
 
 ## 5. Smoke test (about 1 minute; run it before class)

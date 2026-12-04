@@ -50,6 +50,7 @@ from fastaiagent import Agent, LLMClient, tool
 desk = Agent(
     name="refund-desk",
     system_prompt="You are the NimbusCart Refund Desk...",
+    # no key in code: LLMClient reads OPENAI_API_KEY from the environment (SETUP.md, step 4)
     llm=LLMClient(provider="openai", model="gpt-5-mini", reasoning="minimal"),
     tools=[kb.as_tool(), order_lookup, refund_quote, issue_refund],   # the KB is just a tool
     output_type=DeskReply,                                             # a typed reply

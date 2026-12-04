@@ -20,6 +20,11 @@ result.tool_calls             # which tools the LLM chose, with their arguments
 result.trace_id               # every run is traced; Lab 5 opens it in the Local UI
 ```
 
+**Where is the API key?** Not in the code. `LLMClient(provider="openai", ...)` reads
+`OPENAI_API_KEY` from the environment: the variable you exported in [SETUP.md](../../SETUP.md),
+step 4. Each provider reads its own variable (`ANTHROPIC_API_KEY`, `GEMINI_API_KEY`, …). To supply
+a key yourself, for example from a secrets manager, pass `LLMClient(..., api_key=...)`.
+
 ## Steps
 Run everything **from the repo root** (`rag-to-production-01/`).
 
