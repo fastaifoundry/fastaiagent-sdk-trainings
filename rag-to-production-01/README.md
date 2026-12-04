@@ -1,5 +1,5 @@
 # From RAG Agent to Production with the FastAIAgent SDK
-### A 2-hour hands-on training · `fastaiagent==1.109.0` · `gpt-5-mini`
+### A 2-hour hands-on training · `fastaiagent==1.110.0` · `gpt-5-mini`
 
 Build **one** agent for a fictional store, the **NimbusCart Refund Desk**, then take it
 the last mile: **prove it works** with evals, **guard it**, **debug it** from its traces,

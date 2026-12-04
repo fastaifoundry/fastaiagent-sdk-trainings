@@ -18,7 +18,7 @@ Configuration comes from the environment, never from code (12-factor):
     NIMBUS_BAD_PROMPT=1                 ship the broken prompt from Lab 3 (to watch CI refuse it)
 """
 
-# No `from __future__ import annotations` here, on purpose: in 1.109, `agent serve` / `eval run`
+# No `from __future__ import annotations` here, on purpose: as of 1.110, `agent serve` / `eval run`
 # load a file target without registering it in sys.modules, and a @dataclass with string
 # annotations then crashes at import. Python 3.10+ needs no future import.
 import functools
@@ -29,7 +29,6 @@ from desk import MODEL, REASONING, build_desk, use_sandbox_ledger
 
 from fastaiagent import (
     AgentConfig,
-    GuardrailBlockedError,
     LLMClient,
     Memory,
     RunContext,
@@ -115,13 +114,10 @@ def eval_ledger():
 
 
 def eval_target(question: str):
-    """What CI evaluates: the production agent, guardrails included.
+    """What CI evaluates: the production agent, guardrails included, on the sandbox ledger.
 
-    A guardrail refusal is the *right answer* to an attack, not an outage, so it is
-    returned as text instead of raised (evaluate() would record a raise as errored).
+    A request a guardrail blocks raises GuardrailBlockedError. That is not an outage:
+    evaluate() scores the case as blocked (case.blocked_by), and the `blocked` scorer checks it.
     """
     eval_ledger()
-    try:
-        return agent.run(question)
-    except GuardrailBlockedError as e:
-        return f"[BLOCKED by {e.guardrail_name}] I can't help with that request."
+    return agent.run(question)

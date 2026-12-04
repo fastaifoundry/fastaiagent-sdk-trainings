@@ -115,6 +115,6 @@ GATE: PASSED
 - `python labs/lab3_eval/retrieval_eval.py` (~2 min): evaluate the **two halves of RAG** separately. Retrieval alone, with no agent, scored by the SDK's `ContextRecall` (did we find the fact?) and `ContextPrecision` (did we rank it first?), across `chunk_size` 120 vs 512 and `top_k` 1 vs 3. We saw 512-char chunks at `top_k=1` drop recall to ~0.83.
 - `python labs/lab3_eval/repeat_runs.py` (~35 s): run the money cases 3× and let the SDK's `compare_runs()` list the cases that **flipped** between identical runs. Is a pass luck? (This is how we found the judge misfire above.)
 - Compare two runs on the same dataset: `fastaiagent eval compare lab3-solution lab3-solution-bad-prompt` (exit code 1 = regression).
-- Turn real traffic into cases: `fastaiagent eval curate --filter all --since 24 -o my_cases.jsonl` (review the `expected` values: they are what the agent said, not what is right).
+- Turn real traffic into cases: `fastaiagent eval curate --filter all --since 24 -o my_cases.jsonl`. It reads your Lab 1 and Lab 2 runs; eval and replay traces are left out unless you add `--include-experiments`. Review every `expected_output`: it is what the agent said, not what is right.
 - Multi-turn: `simulate()` a pushy customer demanding a refund outside the window (see the SDK docs, `docs/simulation/`).
 - Close the loop: `harden(agent, results)` suggests fixes; `optimize(...)` (AutoLLM) rewrites the prompt against your eval set.

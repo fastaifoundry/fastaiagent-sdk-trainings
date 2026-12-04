@@ -81,7 +81,7 @@ Look at the answers. They *seem* right, but you have checked three questions by 
 ## Common errors
 | You see | Fix |
 |---|---|
-| `AttributeError: 'function' object has no attribute 'name'` | TODO 1: a plain function in `tools=` must be decorated with `@tool(...)` |
+| `TypeError: tools[1] is a plain function 'refund_quote', not a Tool. Decorate it with @tool …` | TODO 1: a plain function in `tools=` must be decorated with `@tool(...)` |
 | `TypeError: unsupported operand type(s) for -: 'float' and 'ellipsis'` (in the tool output) | TODO 2: replace `fee = ...` |
 | `(unparsed) {...}` instead of `category=` | TODO 4: add `output_type=DeskReply` |
 | `LLMProviderError` / 401 | `OPENAI_API_KEY` isn't set in *this* terminal (see SETUP.md) |

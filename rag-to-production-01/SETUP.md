@@ -20,7 +20,7 @@ source .venv/bin/activate          # Windows: .venv\Scripts\activate
 
 ## 3. Install the SDK
 ```bash
-pip install -r requirements.txt    # fastaiagent[kb,ui,otel-export,postgres,mcp]==1.109.0 + pytest
+pip install -r requirements.txt    # fastaiagent[kb,ui,otel-export,postgres,mcp]==1.110.0 + pytest
 ```
 
 ## 4. Set your API key

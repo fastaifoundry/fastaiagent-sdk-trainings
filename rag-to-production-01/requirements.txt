@@ -4,7 +4,7 @@
 #   otel-export OTLP trace export (Lab 6)
 #   postgres    the Postgres checkpointer (Lab 6, Docker)
 #   mcp         expose the agent as an MCP server (Lab 2)
-fastaiagent[kb,ui,otel-export,postgres,mcp]==1.109.0
+fastaiagent[kb,ui,otel-export,postgres,mcp]==1.110.0
 pytest>=8
 # OpenTelemetry 1.46 (released 2026-12-04) breaks FastAPI 0.165's built-in telemetry: every
 # request to Lab 6's app.py then returns 500. Stay on 1.45 until FastAPI supports it.

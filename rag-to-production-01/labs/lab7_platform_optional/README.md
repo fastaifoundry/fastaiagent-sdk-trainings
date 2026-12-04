@@ -46,7 +46,7 @@ Its two runs are in the trace dashboard, and the eval verdict is under the agent
 The dry run shows the verdict payload: pass/fail counts, thresholds, per-case verdicts, git SHA
 and branch, and each case's `trace_id`. It has **no inputs and no outputs**.
 
-*Verified on 2026-12-04 against a FastAIAgent platform instance with `fastaiagent==1.109.0`.
+*Verified on 2026-12-04 against a FastAIAgent platform instance with `fastaiagent==1.110.0`.
 Without the two environment variables the script prints a hint and exits 0.*
 
 ## The code that matters

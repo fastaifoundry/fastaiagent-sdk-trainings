@@ -127,8 +127,8 @@ def report(results) -> None:
     print("─" * 100)
     for c in results.cases:
         verdicts = c.per_scorer or {}
-        failed = {k: v for k, v in verdicts.items() if not v.get("passed") and not v.get("skipped") and not v.get("errored")}
-        errored = {k: v for k, v in verdicts.items() if v.get("errored")}
+        failed = {k: v for k, v in verdicts.items() if v["outcome"] == "failed"}  # passed | failed | errored | skipped
+        errored = {k: v for k, v in verdicts.items() if v["outcome"] == "errored"}
         if c.error:
             icon, detail = "⚠ ERRORED", str(c.error)[:80]
         elif errored:

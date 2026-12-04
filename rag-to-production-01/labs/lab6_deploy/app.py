@@ -1,7 +1,8 @@
 """Lab 6 — the Refund Desk as a production HTTP service (FastAPI).
 
-`fastaiagent agent serve agent.py:agent` gives you /run, /resume, /health in one command.
-This file is what you "eject" to when you need what it doesn't do (yet):
+`fastaiagent agent serve agent.py:agent` gives you /run, /resume, /health in one command, and
+answers 422 for a guardrail block and 504 for a timeout. This file is what you "eject" to when
+you need more: your own routes, a user on every request, an approvals inbox, a readiness probe:
 
     POST /chat                    → 200 reply · 202 waiting for approval · 422 blocked · 504 timeout · 503 model down
     GET  /approvals               → the refunds waiting for a supervisor
@@ -25,7 +26,7 @@ from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 
 from fastaiagent import AgentTimeoutError, AlreadyResumed, GuardrailBlockedError, Resume
-from fastaiagent._internal.errors import LLMProviderError  # not exported publicly in 1.109
+from fastaiagent._internal.errors import LLMProviderError  # not exported publicly as of 1.110
 
 
 @asynccontextmanager
@@ -74,7 +75,7 @@ async def _answer(coro) -> JSONResponse:
     except AgentTimeoutError:  # AgentConfig(timeout_seconds=...) ran out
         return JSONResponse(status_code=504, content={"error": "timeout"})
     except (LLMProviderError, httpx.TransportError):  # every model, fallbacks included, failed
-        # (1.109 raises a refused connection as a raw httpx error, not LLMProviderError)
+        # (as of 1.110, a refused connection is raised as a raw httpx error, not LLMProviderError)
         return JSONResponse(status_code=503, content={"error": "model unavailable, retry later"})
     if result.status == "paused":  # accepted, but a human has to decide
         p = result.pending_interrupt or {}

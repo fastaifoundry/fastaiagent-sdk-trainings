@@ -2,7 +2,7 @@
 #   kb           local knowledge base (FastEmbed + FAISS + BM25)
 #   otel-export  OTLP span export (Jaeger, Datadog, Honeycomb, …)
 #   postgres     PostgresCheckpointer and Memory facts in Postgres
-fastaiagent[kb,otel-export,postgres]==1.109.0
+fastaiagent[kb,otel-export,postgres]==1.110.0
 fastapi>=0.115,<1
 uvicorn[standard]>=0.32,<1
 # OpenTelemetry 1.46 (released 2026-12-04) breaks FastAPI 0.165's built-in telemetry: every
