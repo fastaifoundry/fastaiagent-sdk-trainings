@@ -1,6 +1,0 @@
-# One line installs everything the labs need: the SDK, the local web UI,
-# the knowledge-base search stack, the eval framework, and ChromaDB
-# (used in the "RAG from scratch" lab).
-fastaiagent >=1.45.0
-openai
-faiss-cpu
