@@ -5,3 +5,7 @@
 fastaiagent[kb,otel-export,postgres]==1.109.0
 fastapi>=0.115,<1
 uvicorn[standard]>=0.32,<1
+# OpenTelemetry 1.46 (released 2026-12-04) breaks FastAPI 0.165's built-in telemetry: every
+# request then returns 500, /healthz included. Stay on 1.45 until FastAPI supports it.
+opentelemetry-api<1.46
+opentelemetry-sdk<1.46

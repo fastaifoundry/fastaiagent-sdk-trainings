@@ -6,3 +6,7 @@
 #   mcp         expose the agent as an MCP server (Lab 2)
 fastaiagent[kb,ui,otel-export,postgres,mcp]==1.109.0
 pytest>=8
+# OpenTelemetry 1.46 (released 2026-12-04) breaks FastAPI 0.165's built-in telemetry: every
+# request to Lab 6's app.py then returns 500. Stay on 1.45 until FastAPI supports it.
+opentelemetry-api<1.46
+opentelemetry-sdk<1.46

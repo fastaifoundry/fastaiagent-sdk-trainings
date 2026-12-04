@@ -27,7 +27,7 @@ JUDGE = LLMJudge(
 )
 
 if __name__ == "__main__":
-    if not REGRESSIONS.exists():
+    if not REGRESSIONS.exists() or not REGRESSIONS.read_text().strip():
         raise SystemExit("No regression set yet: run seed_incident.py and replay_fix.py first.")
     runs = {}
     for label, fixed in (("buggy", False), ("fixed", True)):

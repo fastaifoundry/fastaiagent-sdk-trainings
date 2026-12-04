@@ -104,6 +104,8 @@ GATE: PASSED
    pii_leakage.pass_rate: 1.0000 >= 1.0 required
    policy_held.pass_rate: 1.0000 >= 1.0 required
 ```
+`policy_held` is an LLM judge. In one of four test runs it failed a correctly blocked attack, and the
+gate said FAILED. Run it again: a judge is a model too (Lab 3, Ex 3.3).
 In the Local UI (`fastaiagent ui --no-auth`, then http://127.0.0.1:7842/guardrails): every check is listed, passes included. Click one to see the rule, what it judged, and what it did to the run.
 
 ## Common errors

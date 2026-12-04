@@ -196,6 +196,7 @@ Everything that touches the agent is an SDK component. We wrote only:
 | `Unknown scorer 'no_unearned_claims'` (exit 3) | the CLI takes built-in names only: use the pytest path |
 | `Run INVALID` with only one real error | cases with no applicable check count as errored: give every case an `expected`, or add a scorer that applies |
 | pytest exit 1 but `verdict: PASSED` | an errored case fails its own test even within `--eval-max-error-rate` |
+| every request to `app.py` → `500`, and the log shows `TypeError: get_logger() takes 1 positional argument` | OpenTelemetry 1.46 is installed, and FastAPI 0.165 can't work with it. Run `pip install -r requirements.txt` again (it pins 1.45); for Docker, `docker compose up --build -d` |
 | `/readyz` → 503 `state_store: error` | Postgres isn't up yet, or `DATABASE_URL` is wrong |
 | compose: `set OPENAI_API_KEY in your shell` | export it in this terminal (it's never baked into the image) |
 | port 8000 / 8080 already in use | `--port 8010`, or change `ports:` in the compose file |
