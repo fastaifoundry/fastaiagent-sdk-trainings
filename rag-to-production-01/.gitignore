@@ -9,11 +9,13 @@ __pycache__/
 .env
 node_modules/
 
-# PowerPoint lock files
-~$*
+# Decks: the finished .pptx and .pdf are tracked. The build tooling, outline and assets are not.
+/slides/*
+!/slides/*.pptx
+!/slides/*.pdf
 
-# Trainer deck and its build tooling: kept out of the student repo
-slides/
+# PowerPoint lock files (listed after the deck rules, so slides/~$deck.pptx stays ignored)
+~$*
 
 # Facilitator-only documents: kept out of the student repo
 /PLAN.md
