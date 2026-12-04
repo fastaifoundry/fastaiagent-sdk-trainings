@@ -8,6 +8,7 @@
 
 Configuration comes from the environment, never from code (12-factor):
 
+    OPENAI_API_KEY                      the model's key. LLMClient reads it: never in code, never in the image
     DATABASE_URL                        postgresql://…  → PostgresCheckpointer + Memory facts in Postgres
                                         unset           → SQLite at FASTAIAGENT_LOCAL_DB
     OTEL_EXPORTER_OTLP_TRACES_ENDPOINT  e.g. http://jaeger:4318/v1/traces → also export spans over OTLP
@@ -54,6 +55,8 @@ def caller(user_id: str | None) -> RunContext[Caller]:
 
 # ── The model: retries, then a different provider ─────────────────────────────
 def make_production_llm() -> LLMClient:
+    # Keys: no api_key= anywhere. Each client reads its provider's variable (OPENAI_API_KEY,
+    # ANTHROPIC_API_KEY) from the environment; in production your secret store sets them.
     fallbacks = []
     if os.environ.get("ANTHROPIC_API_KEY"):
         fallbacks.append(

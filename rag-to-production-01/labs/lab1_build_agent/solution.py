@@ -25,11 +25,16 @@ DATA = ROOT / "data"
 ORDERS: dict[str, dict] = json.loads((DATA / "orders.json").read_text())
 
 # ── 1. The model ───────────────────────────────────────────────────────────────
+# Where is the API key? Not in this file. With no api_key= argument, LLMClient reads
+# OPENAI_API_KEY from the environment: the variable you exported in SETUP.md, step 4.
+# Each provider reads its own variable (ANTHROPIC_API_KEY, GEMINI_API_KEY, ...).
+# To supply a key yourself, e.g. from a secrets manager: LLMClient(..., api_key=...).
+#
 # gpt-5-mini is a reasoning model. reasoning="minimal" keeps a turn around 5 s.
 # Try NIMBUS_REASONING=low (or "") and compare the latency printed below.
 REASONING = os.environ.get("NIMBUS_REASONING", "minimal")
 llm = LLMClient(
-    provider="openai",
+    provider="openai",  # its key: OPENAI_API_KEY, read from the environment
     model=os.environ.get("NIMBUS_MODEL", "gpt-5-mini"),
     **({"reasoning": REASONING} if REASONING else {}),
 )
