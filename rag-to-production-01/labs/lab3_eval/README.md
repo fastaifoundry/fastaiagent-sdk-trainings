@@ -37,7 +37,7 @@ enforces.
 
 ## Ex 3.1 — Define "good" (4 min)
 1. Run the eval as it is: `python labs/lab3_eval/starter.py`
-2. Start the Local UI in a second terminal: `fastaiagent ui --no-auth`. Open **Evaluate › Eval runs**, pick `lab3-starter`, and click a case: you land on its **trace**.
+2. Start the Local UI in a second terminal (from the repo root, with the venv active there too: `source .venv/bin/activate`): `fastaiagent ui --no-auth`. Open **Evaluate › Eval runs**, pick `lab3-starter`, and click a case: you land on its **trace**.
 3. Add **3 cases of your own** to `labs/lab3_eval/cases_starter.jsonl`, one JSON object per line:
    ```json
    {"input": "Are gift cards refundable?", "expected": "non-refundable", "contexts": ["Digital products and gift cards are non-refundable."]}

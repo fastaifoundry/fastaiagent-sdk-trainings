@@ -66,8 +66,15 @@ result.trace_id      # open it in the Local UI
 ```bash
 source .venv/bin/activate
 python labs/lab1_build_agent/solution.py      # or edit and run starter.py
-fastaiagent ui --no-auth                      # second terminal: the Local UI on http://127.0.0.1:7842
 ```
+The Local UI runs in a **second terminal**. A new terminal starts without the venv, so activate it there too:
+```bash
+cd rag-to-production-01                       # the repo root, same as the first terminal
+source .venv/bin/activate
+fastaiagent ui --no-auth                      # the Local UI on http://127.0.0.1:7842
+```
+If a `fastaiagent` or `pytest` command behaves oddly, run `which fastaiagent`: it must end in `.venv/bin/fastaiagent`
+(see [SETUP.md](SETUP.md), Troubleshooting).
 
 ## After the session
 - **Every lab README** ends with "More to try".

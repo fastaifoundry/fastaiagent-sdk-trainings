@@ -36,12 +36,13 @@ Run everything **from the repo root**.
 ## Ex 6.1 — One command: `fastaiagent agent serve` (3 min)
 ```bash
 export FASTAIAGENT_SERVE_TOKEN=$(openssl rand -hex 16)
+mkdir -p .nimbus && echo "$FASTAIAGENT_SERVE_TOKEN" > .nimbus/serve_token     # so the second terminal can read it
 NIMBUS_LEDGER=.nimbus/ex6_1.jsonl fastaiagent agent serve labs/lab6_deploy/agent.py:agent --host 127.0.0.1 --port 8001
 ```
 (Each exercise gets its own payments ledger, so you can refund the $329 monitor in each one: the desk allows one refund per order.)
-In a second terminal:
+In a second terminal, from the repo root (the token variable exists only in the first terminal, so read the saved copy):
 ```bash
-H="Authorization: Bearer $FASTAIAGENT_SERVE_TOKEN"
+H="Authorization: Bearer $(cat .nimbus/serve_token)"
 curl -s localhost:8001/run -H "$H" -H 'Content-Type: application/json' \
   -d '{"input": "How long does domestic standard shipping take?"}'
 curl -s localhost:8001/run -H "$H" -H 'Content-Type: application/json' \

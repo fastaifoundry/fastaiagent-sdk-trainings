@@ -17,11 +17,20 @@ cd rag-to-production-01
 python -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
 ```
+The venv is active only in the terminal where you ran `activate`: the prompt then starts with `(.venv)`. Being inside
+the `.venv` folder does not activate it. **In every new terminal**, `cd` to this folder (`rag-to-production-01`, not
+`.venv`) and run `source .venv/bin/activate` again before `python`, `pytest` or `fastaiagent`.
 
 ## 3. Install the SDK
 ```bash
 pip install -r requirements.txt    # fastaiagent[kb,ui,otel-export,postgres,mcp]==1.110.0 + pytest
+fastaiagent version                # must say: fastaiagent 1.110.0
+which fastaiagent pytest           # both must be inside this folder's .venv/bin   (Windows: where fastaiagent)
 ```
+If a check points somewhere else, another Python on your machine is ahead of the venv on your `PATH`, and its older
+`fastaiagent` or `pytest` will answer instead. This can happen **even with `(.venv)` in the prompt**: in an editor's
+terminal that activates the venv for you, or in a new shell opened inside an activated one. Type
+`source .venv/bin/activate` in that terminal and check again.
 
 ## 4. Set your API key
 ```bash
@@ -48,7 +57,8 @@ You should see three answers:
 
 Each comes with a latency, a cost and a `trace` id. If you see them, **you're ready.**
 
-Optionally, check the Local UI: `fastaiagent ui --no-auth`, then open http://127.0.0.1:7842 and find the three traces.
+Optionally, check the Local UI: open a second terminal, `cd` to this folder, `source .venv/bin/activate`, then
+`fastaiagent ui --no-auth`. Open http://127.0.0.1:7842 and find the three traces.
 
 ### Lab 6 only (optional): Docker
 ```bash
@@ -70,6 +80,7 @@ watch the facilitator's demo. Everything else in Lab 6 runs without it.
 | `command not found: python` | Use `python3` (and `python3 -m venv`). |
 | `fastaiagent: command not found` | The venv isn't active: `source .venv/bin/activate`. |
 | `ModuleNotFoundError: fastaiagent` | Run `pip install -r requirements.txt` inside the active venv. |
+| `fastaiagent ui` prints `Missing packages: itsdangerous` (or another package), or `fastaiagent version` isn't `1.110.0` | Another `fastaiagent` on your machine is ahead of the venv's. Type `source .venv/bin/activate` in *this* terminal, even if the prompt already shows `(.venv)`, then check that `which fastaiagent` ends in `.venv/bin/fastaiagent`. Or call it by its path: `.venv/bin/fastaiagent ui --no-auth`. |
 | `[tip] Run labs from the repo root…` | `cd` to `rag-to-production-01/` and run `python labs/...`. Traces and evals then share one Local UI project. |
 | Answers ignore a change you made to `data/kb/*.md` | Re-index: `fastaiagent kb clear --name nimbus_help`, then run again. |
 | The embedding-model download fails (proxy) | Set `HTTPS_PROXY`, or run the smoke test once on an open network: the model is cached. |
