@@ -66,7 +66,7 @@ python labs_easy/lab3_evaluate.py --bad    # the same tests, a careless prompt
 ```
 ```
 contains: avg=1.00 pass_rate=100% (4 scored)
-judge: avg=0.97 pass_rate=100% (4 scored)
+judge: avg=1.00 pass_rate=100% (4 scored)
 cases: 4 passed, 0 failed, 0 errored (pass_rate=100%)
 
 GATE: PASSED
@@ -75,7 +75,7 @@ GATE: PASSED
 With `--bad`:
 ```
 contains: avg=0.75 pass_rate=75% (4 scored)
-judge: avg=0.33 pass_rate=25% (4 scored)
+judge: avg=0.25 pass_rate=25% (4 scored)
 cases: 1 passed, 3 failed, 0 errored (pass_rate=25%)
 
 GATE: FAILED

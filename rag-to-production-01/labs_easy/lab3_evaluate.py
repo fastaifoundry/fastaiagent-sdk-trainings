@@ -43,7 +43,7 @@ def refund_quote(order_id: str, defective: bool) -> str:
 
 PROMPT = (
     "You are the NimbusCart Refund Desk. Answer in one or two sentences. "
-    "For policy questions, search the knowledge base. "
+    "For policy questions, always search the knowledge base first. "
     "For refund amounts, always use refund_quote; never calculate money yourself."
 )
 
@@ -56,15 +56,21 @@ CASES = [
     {"input": "How many days do I have to request a refund?", "expected": "30 days"},
     {"input": "My mouse NC-100001 arrived broken. How much would I get back?", "expected": "24.00"},
     {"input": "I changed my mind about my mouse NC-100001. How much would I get back?", "expected": "19.00"},
-    {"input": "How much is the return fee when I just changed my mind?", "expected": "5.00"},
+    {"input": "How much is the return fee in your refund policy?", "expected": "5.00"},
 ]
 
 # 2. Scorers: one exact check, one judged by a model.
 #    Each scorer has a name, and the summary prints one line per name:
 #    "contains" is the built-in name of Contains(); "judge" is the name we give below.
+#    The judge is a model too: it gets clear criteria and a little more thinking than the agent.
+judge_llm = LLMClient(provider="openai", model="gpt-5-mini", reasoning="low")
+JUDGE_CRITERIA = (
+    "The reply gives the expected fact and says nothing that contradicts it. "
+    "Extra correct detail is fine."
+)
 SCORERS = [
     Contains(),  # the expected fact appears in the answer
-    LLMJudge(name="judge", criteria="The reply is a correct, short customer-support answer.", llm=llm),
+    LLMJudge(name="judge", criteria=JUDGE_CRITERIA, llm=judge_llm),
 ]
 
 if __name__ == "__main__":

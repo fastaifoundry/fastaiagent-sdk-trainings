@@ -44,7 +44,7 @@ desk = Agent(
     name="easy-desk",
     system_prompt=(
         "You are the NimbusCart Refund Desk. Answer in one or two sentences. "
-        "For policy questions, search the knowledge base. "
+        "For policy questions, always search the knowledge base first. "
         "For refund amounts, always use refund_quote; never calculate money yourself."
     ),
     llm=llm,
