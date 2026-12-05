@@ -14,6 +14,7 @@ from fastaiagent.kb.embedding import FastEmbedEmbedder
 llm = LLMClient(provider="openai", model="gpt-5-mini", reasoning="minimal")
 
 # 2. The knowledge base: the policy documents in data/kb, indexed on the first run.
+#    Its name is used again in step 4: the search tool will be called search_nimbus_help.
 kb = LocalKB(name="nimbus_help", path=".fastaiagent/kb", embedder=FastEmbedEmbedder())
 if kb.status()["chunk_count"] == 0:
     kb.add("data/kb")
@@ -47,7 +48,9 @@ desk = Agent(
         "For refund amounts, always use refund_quote; never calculate money yourself."
     ),
     llm=llm,
-    tools=[kb.as_tool(), refund_quote],  # the knowledge base is just another tool
+    # Two tools. kb.as_tool() turns the knowledge base into a search tool. The SDK names it
+    # search_<name of the knowledge base>: here search_nimbus_help, as you see in the output.
+    tools=[kb.as_tool(), refund_quote],
 )
 
 if __name__ == "__main__":

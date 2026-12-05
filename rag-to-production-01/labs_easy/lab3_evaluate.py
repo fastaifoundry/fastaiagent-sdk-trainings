@@ -60,6 +60,8 @@ CASES = [
 ]
 
 # 2. Scorers: one exact check, one judged by a model.
+#    Each scorer has a name, and the summary prints one line per name:
+#    "contains" is the built-in name of Contains(); "judge" is the name we give below.
 SCORERS = [
     Contains(),  # the expected fact appears in the answer
     LLMJudge(name="judge", criteria="The reply is a correct, short customer-support answer.", llm=llm),
@@ -78,6 +80,7 @@ if __name__ == "__main__":
     print(results.summary())
 
     # 3. The gate: every case must pass, or this version does not ship.
+    #    "cases.pass_rate" is a name the SDK knows: the share of cases where every scorer passed.
     report = gate(results, fail_under=["cases.pass_rate=1.0"], max_error_rate=0.0)
     print(f"\nGATE: {report.outcome.upper()}")
     for line in report.describe():

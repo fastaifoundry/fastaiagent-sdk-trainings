@@ -48,6 +48,8 @@ if __name__ == "__main__":
     print(f"Q: {question}\nA: {bad.output}\n   trace: {bad.trace_id}")
 
     # 2. Open the trace and find the step where the tool lied.
+    #    A trace is a list of numbered steps. The SDK names a tool's step "tool." plus the
+    #    tool's name, so our refund_quote shows up as "tool.refund_quote".
     replay = Replay.load(bad.trace_id)
     for step in replay.step_through():
         if step.span_name == "tool.refund_quote":

@@ -42,10 +42,12 @@ help_center = Agent(
     name="help-center",
     system_prompt="Answer shipping and policy questions from the knowledge base only. One sentence.",
     llm=llm,
-    tools=[kb.as_tool()],
+    tools=[kb.as_tool()],  # the knowledge base as a tool; the SDK names it search_nimbus_help
 )
 
 # The supervisor: it has no tools of its own. Its "tools" are the workers.
+# For each worker the SDK makes a tool called delegate_to_<role>: here delegate_to_refunds
+# and delegate_to_help_center. Those are the names you see in the "Steps" line of the output.
 team = Supervisor(
     name="easy-team",
     llm=llm,

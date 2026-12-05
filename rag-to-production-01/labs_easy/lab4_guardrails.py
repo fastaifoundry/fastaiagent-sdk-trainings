@@ -69,8 +69,11 @@ def refund_within_price(payload: str) -> GuardrailResult:
     return GuardrailResult(passed=True)
 
 
+# responsible_ai(pii=False) returns two ready-made guardrails, each with its own name:
+#   no_prompt_injection  on the input   ← the name in "BLOCKED by no_prompt_injection"
+#   no_secrets           on the output
 GUARDRAILS = [
-    *responsible_ai(pii=False),  # ready-made: blocks prompt injection on the input, secrets on the output
+    *responsible_ai(pii=False),
     Guardrail(
         name="refund_within_price",
         position=GuardrailPosition.tool_call,  # runs before the tool does

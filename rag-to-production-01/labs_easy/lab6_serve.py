@@ -6,7 +6,11 @@
     fastaiagent eval run --agent labs_easy/lab6_serve.py:agent --dataset labs_easy/smoke.jsonl \\
         --scorers contains --fail-under contains=1.0 --max-error-rate 0
 
-The README has the curl commands to try.
+The README has the curl commands to try. Names you will see there that are not in this file:
+
+    /run, /resume, /health    the web addresses `agent serve` creates for any agent
+    execution_id              the SDK's id for one run; you pass it to /resume
+    no_prompt_injection       the guardrail that responsible_ai() adds on the input (Lab 4)
 """
 
 import fastaiagent as fa
@@ -51,7 +55,7 @@ PROMPT = (
 @tool(name="issue_refund")
 def issue_refund(order_id: str, amount: float) -> str:
     """Pay a refund. Call it only after refund_quote, with the quoted amount."""
-    if amount > 50:  # a risky action waits for a person
+    if amount > 50:  # a risky action waits for a person; "refund_approval" is a name we choose
         decision = fa.interrupt(
             reason="refund_approval",
             context={"order_id": order_id, "amount": amount},

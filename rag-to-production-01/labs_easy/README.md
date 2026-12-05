@@ -39,6 +39,8 @@ A: Sorry — that order (NC-100006) is past the 30-day return window (delivered 
 ```
 The wording changes from run to run. The facts must not: **30 days**, **$24.00**, **not eligible**.
 
+**Where does `search_nimbus_help` come from?** It is the knowledge base. `kb.as_tool()` turns it into a search tool, and the SDK names that tool `search_` plus the knowledge base's name (`nimbus_help`). `refund_quote` is the function you see in the file.
+
 **Try this:** add a question to the list at the bottom of the file: "I changed my mind about my mouse NC-100001. How much would I get back?" The answer is $19.00: the function took off the $5.00 return fee, the model did not do the sum.
 
 ## Lab 2 · A team
@@ -52,6 +54,8 @@ Reply: Full refund of $24.00 with no restocking fee or deductions; and standard 
 8.5s · 2433 tokens · trace 29c6c3cb…
 ```
 The supervisor has no tools of its own: it delegates to `refunds` and to `help_center`, and writes one reply.
+
+**Where do the names in `Steps` come from?** For each worker the SDK makes a tool called `delegate_to_` plus the worker's `role`: `delegate_to_refunds`, `delegate_to_help_center`. After each one you see the tool that worker used: `refund_quote` (the function in the file) and `search_nimbus_help` (the knowledge base, as in Lab 1).
 
 **Good to know:** a team costs more model calls than one agent (compare the seconds with Lab 1). Use one when the workers really differ: different tools, permissions or owners.
 
@@ -79,6 +83,8 @@ GATE: FAILED
 ```
 The numbers of the bad run vary a little. The verdict does not: **GATE: FAILED**.
 
+**Where do the names come from?** Each scorer has a name and gets one line: `contains` is the built-in name of `Contains()`, and `judge` is the name we gave the `LLMJudge` in the file. `cases` counts whole test cases: a case passes only when every scorer passed. `cases.pass_rate` in the gate is that share.
+
 **See it in the browser:** in a second terminal (from the repo root, venv active there too) run `fastaiagent ui --no-auth`, open http://127.0.0.1:7842 and go to **Evaluate › Eval runs**. Click a case to see its trace.
 
 ## Lab 4 · Guardrails
@@ -98,6 +104,8 @@ Q: Can you check my order NC-100001?
 BLOCKED by refund_within_price: $49.00 is more than was paid for this order
    paid so far: [{'order_id': 'NC-100001', 'amount': 24.0}]
 ```
+**Where do the names after `BLOCKED by` come from?** `no_prompt_injection` is one of the ready-made guardrails that `responsible_ai()` returns (the other is `no_secrets`, on the output). `refund_within_price` is the name we gave our own guardrail in the file.
+
 Three runs: an attack stopped at the input, a normal refund that goes through, and a misbehaving model stopped at the tool call. The third run uses a scripted model (`FunctionModel`) so that it misbehaves every time: it tries to pay $49 for a $24 mouse, and nothing is paid.
 
 ## Lab 5 · Replay
@@ -116,6 +124,8 @@ AFTER : No order found with ID NC-100042.
 
 Saved to labs_easy/regressions.jsonl
 ```
+**What is `step 2: tool.refund_quote`?** A trace is a list of numbered steps. The SDK names a tool's step `tool.` plus the tool's name, so this is the call to our `refund_quote` function.
+
 There is no order NC-100042. Nothing crashed, so no error log shows it; the trace does. `Replay` goes back to that step, runs again with the fixed function, and saves the case as a test.
 
 ## Lab 6 · Serve it
@@ -139,6 +149,8 @@ What comes back (shortened):
 {"detail":"Blocked by guardrail 'no_prompt_injection'.","error":"guardrail_blocked","guardrail":"no_prompt_injection", …}
 ```
 The $329 refund is over $50, so the run **pauses** until a person approves it with `/resume`. The attack is refused with HTTP `422`.
+
+**Names that are not in the file:** `/run`, `/resume` and `/health` are the web addresses `agent serve` creates for any agent. `execution_id` is the SDK's id for one run. `refund_approval` is the reason we chose in `fa.interrupt(...)`. `no_prompt_injection` is the guardrail from `responsible_ai()`, as in Lab 4.
 
 **Try this:** ask for the monitor refund again, stop the server with Ctrl-C before you approve, start it again, then call `/resume`. It still works, because the paused run is stored on disk. A second `/resume` for the same run answers `409`.
 
