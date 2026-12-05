@@ -20,6 +20,7 @@ node_modules/
 # Lab 5 creates this file (replay_fix.py saves the incident as a regression case).
 # It is not shipped, so every student sees the save happen on their first run.
 /data/eval/regressions.jsonl
+/labs_easy/regressions.jsonl
 
 # Facilitator-only documents: kept out of the student repo
 /PLAN.md

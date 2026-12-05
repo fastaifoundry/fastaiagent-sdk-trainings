@@ -1,0 +1,3 @@
+{"input": "How many days do I have to request a refund?", "expected": "30 days"}
+{"input": "My mouse NC-100001 arrived broken. How much would I get back?", "expected": "24.00"}
+{"input": "How much is the return fee when I just changed my mind?", "expected": "5.00"}

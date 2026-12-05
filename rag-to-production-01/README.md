@@ -26,6 +26,10 @@ for a supervisor. Money is where "it looked fine in the demo" stops being good e
 | 6 | **Deploy it** | `agent serve` vs. FastAPI, durable approvals (Postgres checkpointer), OpenTelemetry, Docker, the eval gate in CI | [lab6_deploy](labs/lab6_deploy/) | 20 min |
 | + | Platform (optional) | connect, publish eval runs and traces | [lab7_platform_optional](labs/lab7_platform_optional/) | after |
 
+**New to agents, or short on time? Start with the easy track:** [`labs_easy/`](labs_easy/) has the same six steps as
+six small files, one per lab. Each runs as it is, with nothing to fill in and nothing hidden in another file. It has
+its own deck: `slides/fastaiagent-rag-to-production-easy.pptx`.
+
 ⭐ Lab 3 is the backbone: the gate you choose there is the gate Lab 6's CI enforces.
 
 **Lab folders:**
